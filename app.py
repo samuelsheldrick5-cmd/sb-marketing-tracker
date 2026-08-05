@@ -58,6 +58,10 @@ def log_event(token, event, user_agent='', ip=''):
         pass
 
 
+# Initialise DB at import time so gunicorn (which never runs __main__) creates tables
+init_db()
+
+
 @app.route('/pixel/<token>')
 def pixel(token):
     """Tracking pixel — called when email is opened."""
