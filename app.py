@@ -98,6 +98,39 @@ def get_opens():
     return jsonify(rows)
 
 
+@app.route('/unsubscribe/<token>')
+def unsubscribe(token):
+    """Unsubscribe link — logs event and shows confirmation page."""
+    log_event(token, 'unsubscribe', request.headers.get('User-Agent', ''), request.remote_addr)
+    html = """<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribed — SB Marketing</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+           background: #F4F5F7; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card { background: #fff; border-radius: 16px; padding: 48px 40px; max-width: 420px;
+            text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .icon { font-size: 2.5rem; margin-bottom: 16px; }
+    h1 { font-size: 1.4rem; font-weight: 700; color: #0D1B3E; margin-bottom: 10px; }
+    p { font-size: 0.95rem; color: #666; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">✅</div>
+    <h1>You've been unsubscribed.</h1>
+    <p>You won't receive any more emails from SB Marketing.<br><br>
+       If this was a mistake, reply to any previous email and we'll sort it out.</p>
+  </div>
+</body>
+</html>"""
+    return Response(html, mimetype='text/html')
+
+
 @app.route('/ping')
 def ping():
     """Health check — also keeps the server warm."""
